@@ -284,7 +284,7 @@
 
     /* Form Fields */
     .form-group {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .form-label {
@@ -295,7 +295,8 @@
       margin-bottom: 8px;
     }
 
-    .text-input {
+    .text-input,
+    .select-input {
       width: 100%;
       height: 58px;
       padding: 0 16px;
@@ -309,7 +310,8 @@
       outline: none;
     }
 
-    .text-input:focus {
+    .text-input:focus,
+    .select-input:focus {
       border-color: var(--burgundy);
       box-shadow: 0 0 0 3px rgba(90, 46, 59, 0.15);
     }
@@ -325,6 +327,11 @@
       border-radius: 18px;
       padding: 18px;
       text-align: center;
+    }
+
+    .photo-upload-box.required-missing {
+      border-color: #C95B7A;
+      background: #FFF6F8;
     }
 
     .photo-preview {
@@ -481,7 +488,7 @@
     <header class="header">
       <span class="header-icon" aria-hidden="true">🌸</span>
       <h1>Relief Society Birthday Corner</h1>
-      <p>Let us celebrate you! Choose your birth month and tap your birthday below.</p>
+      <p>Let us celebrate you! Choose your birth month, tap your day, and share a photo.</p>
     </header>
 
     <main class="calendar-card">
@@ -502,7 +509,7 @@
 
     <p class="footer-note">
       With love from your Relief Society sisters 💗<br />
-      No year needed—just your month and day.
+      Please include your birth year and a photo so we can save your birthday.
     </p>
   </div>
 
@@ -516,9 +523,9 @@
           <button class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
         </div>
 
-        <form id="birthdayForm">
+        <form id="birthdayForm" novalidate>
           <div class="form-group">
-            <label class="form-label" for="nameInput">Your Full Name</label>
+            <label class="form-label" for="nameInput">Your Full Name *</label>
             <input
               type="text"
               id="nameInput"
@@ -530,14 +537,21 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Your Photo</label>
-            <div class="photo-upload-box">
+            <label class="form-label" for="yearSelect">Birth Year *</label>
+            <select id="yearSelect" class="select-input" required>
+              <option value="">Select your birth year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Photo * (Required)</label>
+            <div class="photo-upload-box" id="photoUploadBox">
               <div class="photo-placeholder" id="photoPlaceholder">📷</div>
               <img id="photoPreview" class="photo-preview" alt="Selected photo preview" />
               <label for="photoInput" class="upload-btn" id="uploadLabel">
                 Choose or Take a Photo
               </label>
-              <input type="file" id="photoInput" accept="image/*" />
+              <input type="file" id="photoInput" accept="image/*" required />
               <button type="button" class="remove-photo-btn" id="removePhotoBtn">Remove photo</button>
             </div>
           </div>
@@ -568,7 +582,7 @@
 
     const MONTHS = [
       { name: 'January', days: 31 },
-      { name: 'February', days: 29 }, // Includes leap day
+      { name: 'February', days: 29 },
       { name: 'March', days: 31 },
       { name: 'April', days: 30 },
       { name: 'May', days: 31 },
@@ -601,7 +615,9 @@
 
     const birthdayForm = document.getElementById('birthdayForm');
     const nameInput = document.getElementById('nameInput');
+    const yearSelect = document.getElementById('yearSelect');
     const photoInput = document.getElementById('photoInput');
+    const photoUploadBox = document.getElementById('photoUploadBox');
     const photoPlaceholder = document.getElementById('photoPlaceholder');
     const photoPreview = document.getElementById('photoPreview');
     const uploadLabel = document.getElementById('uploadLabel');
@@ -611,7 +627,15 @@
     const submitBtnText = document.getElementById('submitBtnText');
     const spinner = document.getElementById('spinner');
 
-    // Load locally submitted date keys (visual heart checkmark only)
+    // Populate Birth Year options (current year down to 1915 for senior-friendly selection)
+    const maxYear = new Date().getFullYear();
+    for (let y = maxYear; y >= 1915; y--) {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      yearSelect.appendChild(opt);
+    }
+
     function getSubmittedDates() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -629,7 +653,6 @@
       }
     }
 
-    // Initialize Month Dropdown
     MONTHS.forEach((m, idx) => {
       const opt = document.createElement('option');
       opt.value = idx;
@@ -679,7 +702,6 @@
       renderCalendar();
     });
 
-    // Modal Controls
     function openModal(day) {
       selectedDay = day;
       const monthName = MONTHS[currentMonthIndex].name;
@@ -687,6 +709,7 @@
       formView.style.display = 'block';
       thankYouView.style.display = 'none';
       hideError();
+      photoUploadBox.classList.remove('required-missing');
       setLoading(false);
       modalBackdrop.classList.add('open');
     }
@@ -731,11 +754,11 @@
       photoPreview.style.display = 'none';
       photoPlaceholder.style.display = 'flex';
       removePhotoBtn.style.display = 'none';
+      photoUploadBox.classList.remove('required-missing');
       uploadLabel.textContent = 'Choose or Take a Photo';
       hideError();
     }
 
-    // Resize & compress photo to JPEG (max 800px) for fast mobile uploads
     function compressImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -766,8 +789,7 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-            resolve(dataUrl);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
           };
           img.src = event.target.result;
         };
@@ -779,6 +801,7 @@
       const file = e.target.files[0];
       if (!file) return;
       hideError();
+      photoUploadBox.classList.remove('required-missing');
       try {
         uploadLabel.textContent = 'Preparing photo...';
         compressedPhotoBase64 = await compressImage(file);
@@ -804,15 +827,28 @@
       uploadLabel.textContent = 'Choose or Take a Photo';
     });
 
-    // Submit to Google Apps Script
     birthdayForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideError();
 
       const name = nameInput.value.trim();
+      const year = yearSelect.value;
+
       if (!name) {
-        showError('Please enter your name before saving.');
+        showError('Please enter your full name before saving.');
         nameInput.focus();
+        return;
+      }
+
+      if (!year) {
+        showError('Please select your birth year before saving.');
+        yearSelect.focus();
+        return;
+      }
+
+      if (!compressedPhotoBase64) {
+        photoUploadBox.classList.add('required-missing');
+        showError('Please choose or take a photo first—your birthday will not be saved without a photo.');
         return;
       }
 
@@ -821,13 +857,13 @@
         name,
         month: monthName,
         day: selectedDay,
+        year,
         photoBase64: compressedPhotoBase64
       };
 
       setLoading(true);
 
       try {
-        // Using text/plain avoids CORS preflight issues with Google Apps Script
         const response = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: {
@@ -840,7 +876,7 @@
 
         if (result.status === 'success') {
           markDateSubmitted(monthName, selectedDay);
-          thankYouMsg.textContent = `Thank you, ${name}! Your ${monthName} ${selectedDay} birthday has been saved. We look forward to celebrating you!`;
+          thankYouMsg.textContent = `Thank you, ${name}! Your ${monthName} ${selectedDay}, ${year} birthday and photo have been saved.`;
           formView.style.display = 'none';
           thankYouView.style.display = 'block';
         } else {
@@ -853,7 +889,6 @@
       }
     });
 
-    // Initial Render
     renderCalendar();
   </script>
 </body>
