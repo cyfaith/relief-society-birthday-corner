@@ -251,4 +251,692 @@
       justify-content: space-between;
       margin-bottom: 14px;
       padding-bottom: 12px;
-      
+      border-bottom: 2px solid var(--blush-dark);
+    }
+
+    .modal-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0;
+    }
+
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--blush-dark);
+      background: var(--white);
+      color: var(--burgundy);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .editing-notice {
+      display: none;
+      background: var(--sage-light);
+      color: var(--burgundy);
+      border: 2px solid var(--sage);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      height: 58px;
+      padding: 0 16px;
+      font-size: 1.15rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--white);
+      border: 2px solid var(--sage);
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .text-input:focus,
+    .select-input:focus {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(90, 46, 59, 0.15);
+    }
+
+    .photo-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 2px dashed var(--sage);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .photo-upload-box.required-missing {
+      border-color: #C95B7A;
+      background: #FFF6F8;
+    }
+
+    .photo-preview {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--blush-dark);
+      display: none;
+    }
+
+    .photo-placeholder {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 22px;
+      background: var(--sage-light);
+      color: var(--burgundy);
+      border: 2px solid var(--sage);
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #photoInput {
+      display: none;
+    }
+
+    .remove-photo-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      display: none;
+    }
+
+    .error-box {
+      display: none;
+      background: #FDECEA;
+      color: #8A1F1F;
+      border: 2px solid #F5C2C0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 60px;
+      border: none;
+      border-radius: 16px;
+      background: var(--burgundy);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(90, 46, 59, 0.25);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+      background: var(--burgundy-light);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .thank-you-view {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .thank-you-icon {
+      font-size: 3.6rem;
+      margin-bottom: 10px;
+    }
+
+    .thank-you-view h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.7rem;
+      color: var(--burgundy);
+      margin: 0 0 10px;
+    }
+
+    .thank-you-view p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0 0 24px;
+    }
+
+    .done-btn {
+      width: 100%;
+      min-height: 56px;
+      border: 2px solid var(--sage);
+      border-radius: 16px;
+      background: var(--sage-light);
+      color: var(--burgundy);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <span class="header-icon" aria-hidden="true">🌸</span>
+      <h1>Relief Society Birthday Corner</h1>
+      <p>Let us celebrate you! Choose your birth month, tap your day, and share a photo.</p>
+    </header>
+
+    <main class="calendar-card">
+      <div class="month-nav">
+        <button class="nav-btn" id="prevMonthBtn" aria-label="Previous Month">‹</button>
+        <div class="month-select-wrap">
+          <select id="monthSelect" class="month-select" aria-label="Select Birth Month"></select>
+        </div>
+        <button class="nav-btn" id="nextMonthBtn" aria-label="Next Month">›</button>
+      </div>
+
+      <div class="instruction-banner">
+        Tap your birthday number below (tap ❤ dates to view or edit)
+      </div>
+
+      <div class="days-grid" id="daysGrid" role="grid" aria-label="Days of the month"></div>
+    </main>
+
+    <p class="footer-note">
+      With love from your Relief Society sisters 💗<br />
+      Please include your birth year and a photo so we can save your birthday.
+    </p>
+  </div>
+
+  <!-- Bottom-Sheet Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div id="formView">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Month Day</h2>
+          <button class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="editing-notice" id="editingNotice">
+          ❤ You already saved a birthday for this date on this phone. You can review or edit your details below.
+        </div>
+
+        <form id="birthdayForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="nameInput">Your Full Name *</label>
+            <input
+              type="text"
+              id="nameInput"
+              class="text-input"
+              placeholder="e.g., Sister Maria Santos"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="yearSelect">Birth Year *</label>
+            <select id="yearSelect" class="select-input" required>
+              <option value="">Select your birth year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Photo * (Required)</label>
+            <div class="photo-upload-box" id="photoUploadBox">
+              <div class="photo-placeholder" id="photoPlaceholder">📷</div>
+              <img id="photoPreview" class="photo-preview" alt="Selected photo preview" />
+              <label for="photoInput" class="upload-btn" id="uploadLabel">
+                Choose or Take a Photo
+              </label>
+              <input type="file" id="photoInput" accept="image/*" required />
+              <button type="button" class="remove-photo-btn" id="removePhotoBtn">Remove photo</button>
+            </div>
+          </div>
+
+          <div class="error-box" id="errorBox" role="alert"></div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="spinner" id="spinner"></span>
+            <span id="submitBtnText">Save My Birthday</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="thank-you-view" id="thankYouView">
+        <div class="thank-you-icon">💐</div>
+        <h2 id="thankYouTitle">Thank You!</h2>
+        <p id="thankYouMsg">Your birthday has been saved. We look forward to celebrating you!</p>
+        <button type="button" class="done-btn" id="doneBtn">Back to Calendar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzvBD0iYvSlssCUeSNipCxvVbyLXWik3nprEaCkfYXOQErr5Wj1BbS_H25lHTO8AyWy/exec';
+    const STORAGE_KEY = 'rs_birthday_corner_entries_v2';
+
+    const MONTHS = [
+      { name: 'January', days: 31 },
+      { name: 'February', days: 29 },
+      { name: 'March', days: 31 },
+      { name: 'April', days: 30 },
+      { name: 'May', days: 31 },
+      { name: 'June', days: 30 },
+      { name: 'July', days: 31 },
+      { name: 'August', days: 31 },
+      { name: 'September', days: 30 },
+      { name: 'October', days: 31 },
+      { name: 'November', days: 30 },
+      { name: 'December', days: 31 }
+    ];
+
+    let currentMonthIndex = new Date().getMonth();
+    let selectedDay = null;
+    let compressedPhotoBase64 = '';
+    let isEditingExisting = false;
+    let previousSavedName = '';
+
+    const monthSelect = document.getElementById('monthSelect');
+    const prevMonthBtn = document.getElementById('prevMonthBtn');
+    const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const daysGrid = document.getElementById('daysGrid');
+
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const editingNotice = document.getElementById('editingNotice');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const formView = document.getElementById('formView');
+    const thankYouView = document.getElementById('thankYouView');
+    const thankYouTitle = document.getElementById('thankYouTitle');
+    const thankYouMsg = document.getElementById('thankYouMsg');
+    const doneBtn = document.getElementById('doneBtn');
+
+    const birthdayForm = document.getElementById('birthdayForm');
+    const nameInput = document.getElementById('nameInput');
+    const yearSelect = document.getElementById('yearSelect');
+    const photoInput = document.getElementById('photoInput');
+    const photoUploadBox = document.getElementById('photoUploadBox');
+    const photoPlaceholder = document.getElementById('photoPlaceholder');
+    const photoPreview = document.getElementById('photoPreview');
+    const uploadLabel = document.getElementById('uploadLabel');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    const errorBox = document.getElementById('errorBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const spinner = document.getElementById('spinner');
+
+    const maxYear = new Date().getFullYear();
+    for (let y = maxYear; y >= 1915; y--) {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      yearSelect.appendChild(opt);
+    }
+
+    function getSavedEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveEntryLocally(monthName, day, entry) {
+      const entries = getSavedEntries();
+      entries[`${monthName}-${day}`] = entry;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch {
+        // If phone storage is tight, fall back to saving text details without the photo
+        entries[`${monthName}-${day}`] = { name: entry.name, year: entry.year, photoBase64: '' };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        } catch {}
+      }
+    }
+
+    MONTHS.forEach((m, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = m.name;
+      monthSelect.appendChild(opt);
+    });
+
+    function renderCalendar() {
+      monthSelect.value = currentMonthIndex;
+      const month = MONTHS[currentMonthIndex];
+      const entries = getSavedEntries();
+      daysGrid.innerHTML = '';
+
+      for (let d = 1; d <= month.days; d++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-btn';
+        btn.textContent = d;
+        btn.setAttribute('aria-label', `${month.name} ${d}`);
+
+        if (entries[`${month.name}-${d}`]) {
+          btn.classList.add('submitted');
+          const heart = document.createElement('span');
+          heart.className = 'heart-badge';
+          heart.textContent = '❤';
+          heart.setAttribute('aria-hidden', 'true');
+          btn.appendChild(heart);
+        }
+
+        btn.addEventListener('click', () => openModal(d));
+        daysGrid.appendChild(btn);
+      }
+    }
+
+    monthSelect.addEventListener('change', (e) => {
+      currentMonthIndex = parseInt(e.target.value, 10);
+      renderCalendar();
+    });
+
+    prevMonthBtn.addEventListener('click', () => {
+      currentMonthIndex = (currentMonthIndex - 1 + 12) % 12;
+      renderCalendar();
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      currentMonthIndex = (currentMonthIndex + 1) % 12;
+      renderCalendar();
+    });
+
+    function resetFormUI() {
+      birthdayForm.reset();
+      compressedPhotoBase64 = '';
+      photoPreview.src = '';
+      photoPreview.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+      removePhotoBtn.style.display = 'none';
+      photoUploadBox.classList.remove('required-missing');
+      uploadLabel.textContent = 'Choose or Take a Photo';
+      hideError();
+    }
+
+    function openModal(day) {
+      selectedDay = day;
+      const monthName = MONTHS[currentMonthIndex].name;
+      const existing = getSavedEntries()[`${monthName}-${day}`];
+
+      resetFormUI();
+      modalTitle.textContent = `${monthName} ${day}`;
+
+      if (existing) {
+        isEditingExisting = true;
+        previousSavedName = existing.name || '';
+        editingNotice.style.display = 'block';
+        nameInput.value = existing.name || '';
+        yearSelect.value = existing.year || '';
+
+        if (existing.photoBase64) {
+          compressedPhotoBase64 = existing.photoBase64;
+          photoPreview.src = existing.photoBase64;
+          photoPreview.style.display = 'block';
+          photoPlaceholder.style.display = 'none';
+          removePhotoBtn.style.display = 'inline-block';
+          uploadLabel.textContent = 'Change Photo';
+        }
+      } else {
+        isEditingExisting = false;
+        previousSavedName = '';
+        editingNotice.style.display = 'none';
+      }
+
+      formView.style.display = 'block';
+      thankYouView.style.display = 'none';
+      setLoading(false);
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    doneBtn.addEventListener('click', () => {
+      resetFormUI();
+      closeModal();
+      renderCalendar();
+    });
+
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+
+    function hideError() {
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      spinner.style.display = isLoading ? 'inline-block' : 'none';
+      if (isLoading) {
+        submitBtnText.textContent = isEditingExisting ? 'Updating your birthday...' : 'Saving your birthday...';
+      } else {
+        submitBtnText.textContent = isEditingExisting ? 'Update My Birthday' : 'Save My Birthday';
+      }
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the selected photo.'));
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Could not load the selected photo.'));
+          img.onload = () => {
+            const MAX_SIZE = 800;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > MAX_SIZE) {
+                height = Math.round((height * MAX_SIZE) / width);
+                width = MAX_SIZE;
+              }
+            } else {
+              if (height > MAX_SIZE) {
+                width = Math.round((width * MAX_SIZE) / height);
+                height = MAX_SIZE;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    photoInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      hideError();
+      photoUploadBox.classList.remove('required-missing');
+      try {
+        uploadLabel.textContent = 'Preparing photo...';
+        compressedPhotoBase64 = await compressImage(file);
+        photoPreview.src = compressedPhotoBase64;
+        photoPreview.style.display = 'block';
+        photoPlaceholder.style.display = 'none';
+        removePhotoBtn.style.display = 'inline-block';
+        uploadLabel.textContent = 'Change Photo';
+      } catch (err) {
+        compressedPhotoBase64 = '';
+        uploadLabel.textContent = 'Choose or Take a Photo';
+        showError('We could not process that photo. Please try another one.');
+      }
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      photoInput.value = '';
+      compressedPhotoBase64 = '';
+      photoPreview.src = '';
+      photoPreview.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+      removePhotoBtn.style.display = 'none';
+      uploadLabel.textContent = 'Choose or Take a Photo';
+    });
+
+    birthdayForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const name = nameInput.value.trim();
+      const year = yearSelect.value;
+
+      if (!name) {
+        showError('Please enter your full name before saving.');
+        nameInput.focus();
+        return;
+      }
+
+      if (!year) {
+        showError('Please select your birth year before saving.');
+        yearSelect.focus();
+        return;
+      }
+
+      if (!compressedPhotoBase64) {
+        photoUploadBox.classList.add('required-missing');
+        showError('Please choose or take a photo first—your birthday will not be saved without a photo.');
+        return;
+      }
+
+      const monthName = MONTHS[currentMonthIndex].name;
+      const payload = {
+        name,
+        month: monthName,
+        day: selectedDay,
+        year,
+        photoBase64: compressedPhotoBase64,
+        isUpdate: isEditingExisting,
+        previousName: previousSavedName
+      };
+
+      setLoading(true);
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          saveEntryLocally(monthName, selectedDay, {
+            name,
+            year,
+            photoBase64: compressedPhotoBase64
+          });
+          thankYouTitle.textContent = isEditingExisting ? 'Updated!' : 'Thank You!';
+          thankYouMsg.textContent = isEditingExisting
+            ? `Thank you, ${name}! Your updated ${monthName} ${selectedDay}, ${year} details have been saved.`
+            : `Thank you, ${name}! Your ${monthName} ${selectedDay}, ${year} birthday and photo have been saved.`;
+          formView.style.display = 'none';
+          thankYouView.style.display = 'block';
+        } else {
+          throw new Error(result.message || 'Server error');
+        }
+      } catch (err) {
+        showError('Something went wrong while saving. Please check your internet connection and try again.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    renderCalendar();
+  </script>
+</body>
+</html>
