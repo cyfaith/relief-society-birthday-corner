@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Relief Society Birthday Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush: #FCEEF1;
+      --blush-dark: #F5D9E0;
+      --cream: #FFFBF7;
+      --sage: #A8C3B2;
+      --sage-light: #E8F1EB;
+      --burgundy: #5A2E3B;
+      --burgundy-light: #7A4454;
+      --text-main: #3D1F28;
+      --text-muted: #70505A;
+      --white: #FFFFFF;
+      --shadow: 0 8px 24px rgba(90, 46, 59, 0.1);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--blush);
+      background-image: radial-gradient(circle at top left, #FFF7F9 0%, var(--blush) 60%, #F8E3E8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      padding: 20px 16px 40px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 20px 16px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid var(--blush-dark);
+    }
+
+    .header-icon {
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .header h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+
+    .header p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Calendar Card */
+    .calendar-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 16px 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--blush-dark);
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--blush-dark);
+      background: var(--cream);
+      color: var(--burgundy);
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .nav-btn:active {
+      background: var(--blush-dark);
+      transform: scale(0.95);
+    }
+
+    .month-select-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .month-select {
+      width: 100%;
+      height: 52px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: var(--cream);
+      border: 2px solid var(--sage);
+      border-radius: 14px;
+      padding: 0 36px 0 16px;
+      text-align: center;
+      text-align-last: center;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .month-select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--burgundy);
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+
+    .instruction-banner {
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: var(--sage-light);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* 7-Column Timeless Grid */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .day-btn {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 14px;
+      border: 2px solid var(--blush-dark);
+      background: var(--cream);
+      color: var(--burgundy);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .day-btn:hover,
+    .day-btn:active {
+      background: var(--blush-dark);
+      border-color: var(--burgundy);
+      transform: scale(0.95);
+    }
+
+    .day-btn.submitted {
+      background: var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    .heart-badge {
+      position: absolute;
+      bottom: 3px;
+      font-size: 0.72rem;
+      line-height: 1;
+      color: #C95B7A;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+      line-height: 1.4;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 31, 40, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    /* Bottom-Sheet Modal */
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--cream);
+      border-radius: 26px 26px 0 0;
+      padding: 24px 20px 32px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(61, 31, 40, 0.25);
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--blush-dark);
+    }
+
+    .modal-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0;
+    }
+
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--blush-dark);
+      background: var(--white);
+      color: var(--burgundy);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 58px;
+      padding: 0 16px;
+      font-size: 1.15rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--white);
+      border: 2px solid var(--sage);
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(90, 46, 59, 0.15);
+    }
+
+    /* Photo Upload */
+    .photo-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 2px dashed var(--sage);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .photo-preview {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--blush-dark);
+      display: none;
+    }
+
+    .photo-placeholder {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 22px;
+      background: var(--sage-light);
+      color: var(--burgundy);
+      border: 2px solid var(--sage);
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #photoInput {
+      display: none;
+    }
+
+    .remove-photo-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Error Message */
+    .error-box {
+      display: none;
+      background: #FDECEA;
+      color: #8A1F1F;
+      border: 2px solid #F5C2C0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      min-height: 60px;
+      border: none;
+      border-radius: 16px;
+      background: var(--burgundy);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(90, 46, 59, 0.25);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+      background: var(--burgundy-light);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Thank You Screen */
+    .thank-you-view {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .thank-you-icon {
+      font-size: 3.6rem;
+      margin-bottom: 10px;
+    }
+
+    .thank-you-view h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.7rem;
+      color: var(--burgundy);
+      margin: 0 0 10px;
+    }
+
+    .thank-you-view p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0 0 24px;
+    }
+
+    .done-btn {
+      width: 100%;
+      min-height: 56px;
+      border: 2px solid var(--sage);
+      border-radius: 16px;
+      background: var(--sage-light);
+      color: var(--burgundy);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <span class="header-icon" aria-hidden="true">🌸</span>
+      <h1>Relief Society Birthday Corner</h1>
+      <p>Let us celebrate you! Choose your birth month and tap your birthday below.</p>
+    </header>
+
+    <main class="calendar-card">
+      <div class="month-nav">
+        <button class="nav-btn" id="prevMonthBtn" aria-label="Previous Month">‹</button>
+        <div class="month-select-wrap">
+          <select id="monthSelect" class="month-select" aria-label="Select Birth Month"></select>
+        </div>
+        <button class="nav-btn" id="nextMonthBtn" aria-label="Next Month">›</button>
+      </div>
+
+      <div class="instruction-banner">
+        Tap your birthday number below
+      </div>
+
+      <div class="days-grid" id="daysGrid" role="grid" aria-label="Days of the month"></div>
+    </main>
+
+    <p class="footer-note">
+      With love from your Relief Society sisters 💗<br />
+      No year needed—just your month and day.
+    </p>
+  </div>
+
+  <!-- Bottom-Sheet Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <!-- Form View -->
+      <div id="formView">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Month Day</h2>
+          <button class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="birthdayForm">
+          <div class="form-group">
+            <label class="form-label" for="nameInput">Your Full Name</label>
+            <input
+              type="text"
+              id="nameInput"
+              class="text-input"
+              placeholder="e.g., Sister Maria Santos"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Photo (Optional)</label>
+            <div class="photo-upload-box">
+              <div class="photo-placeholder" id="photoPlaceholder">📷</div>
+              <img id="photoPreview" class="photo-preview" alt="Selected photo preview" />
+              <label for="photoInput" class="upload-btn" id="uploadLabel">
+                Choose or Take a Photo
+              </label>
+              <input type="file" id="photoInput" accept="image/*" />
+              <button type="button" class="remove-photo-btn" id="removePhotoBtn">Remove photo</button>
+            </div>
+          </div>
+
+          <div class="error-box" id="errorBox" role="alert"></div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="spinner" id="spinner"></span>
+            <span id="submitBtnText">Save My Birthday</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Thank You View -->
+      <div class="thank-you-view" id="thankYouView">
+        <div class="thank-you-icon">💐</div>
+        <h2>Thank You!</h2>
+        <p id="thankYouMsg">Your birthday has been saved. We look forward to celebrating you!</p>
+        <button type="button" class="done-btn" id="doneBtn">Back to Calendar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Your live Google Apps Script Web App URL
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzvBD0iYvSlssCUeSNipCxvVbyLXWik3nprEaCkfYXOQErr5Wj1BbS_H25lHTO8AyWy/exec';
+    const STORAGE_KEY = 'rs_birthday_corner_submitted_dates';
+
+    const MONTHS = [
+      { name: 'January', days: 31 },
+      { name: 'February', days: 29 }, // Includes leap day
+      { name: 'March', days: 31 },
+      { name: 'April', days: 30 },
+      { name: 'May', days: 31 },
+      { name: 'June', days: 30 },
+      { name: 'July', days: 31 },
+      { name: 'August', days: 31 },
+      { name: 'September', days: 30 },
+      { name: 'October', days: 31 },
+      { name: 'November', days: 30 },
+      { name: 'December', days: 31 }
+    ];
+
+    let currentMonthIndex = new Date().getMonth();
+    let selectedDay = null;
+    let compressedPhotoBase64 = '';
+
+    // DOM Elements
+    const monthSelect = document.getElementById('monthSelect');
+    const prevMonthBtn = document.getElementById('prevMonthBtn');
+    const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const daysGrid = document.getElementById('daysGrid');
+
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const formView = document.getElementById('formView');
+    const thankYouView = document.getElementById('thankYouView');
+    const thankYouMsg = document.getElementById('thankYouMsg');
+    const doneBtn = document.getElementById('doneBtn');
+
+    const birthdayForm = document.getElementById('birthdayForm');
+    const nameInput = document.getElementById('nameInput');
+    const photoInput = document.getElementById('photoInput');
+    const photoPlaceholder = document.getElementById('photoPlaceholder');
+    const photoPreview = document.getElementById('photoPreview');
+    const uploadLabel = document.getElementById('uploadLabel');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    const errorBox = document.getElementById('errorBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const spinner = document.getElementById('spinner');
+
+    // Load locally submitted date keys (visual heart checkmark only)
+    function getSubmittedDates() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markDateSubmitted(monthName, day) {
+      const dates = getSubmittedDates();
+      const key = `${monthName}-${day}`;
+      if (!dates.includes(key)) {
+        dates.push(key);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dates));
+      }
+    }
+
+    // Initialize Month Dropdown
+    MONTHS.forEach((m, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = m.name;
+      monthSelect.appendChild(opt);
+    });
+
+    function renderCalendar() {
+      monthSelect.value = currentMonthIndex;
+      const month = MONTHS[currentMonthIndex];
+      const submittedDates = getSubmittedDates();
+      daysGrid.innerHTML = '';
+
+      for (let d = 1; d <= month.days; d++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-btn';
+        btn.textContent = d;
+        btn.setAttribute('aria-label', `${month.name} ${d}`);
+
+        if (submittedDates.includes(`${month.name}-${d}`)) {
+          btn.classList.add('submitted');
+          const heart = document.createElement('span');
+          heart.className = 'heart-badge';
+          heart.textContent = '❤';
+          heart.setAttribute('aria-hidden', 'true');
+          btn.appendChild(heart);
+        }
+
+        btn.addEventListener('click', () => openModal(d));
+        daysGrid.appendChild(btn);
+      }
+    }
+
+    monthSelect.addEventListener('change', (e) => {
+      currentMonthIndex = parseInt(e.target.value, 10);
+      renderCalendar();
+    });
+
+    prevMonthBtn.addEventListener('click', () => {
+      currentMonthIndex = (currentMonthIndex - 1 + 12) % 12;
+      renderCalendar();
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      currentMonthIndex = (currentMonthIndex + 1) % 12;
+      renderCalendar();
+    });
+
+    // Modal Controls
+    function openModal(day) {
+      selectedDay = day;
+      const monthName = MONTHS[currentMonthIndex].name;
+      modalTitle.textContent = `${monthName} ${day}`;
+      formView.style.display = 'block';
+      thankYouView.style.display = 'none';
+      hideError();
+      setLoading(false);
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    doneBtn.addEventListener('click', () => {
+      resetForm();
+      closeModal();
+      renderCalendar();
+    });
+
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+
+    function hideError() {
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      spinner.style.display = isLoading ? 'inline-block' : 'none';
+      submitBtnText.textContent = isLoading ? 'Saving your birthday...' : 'Save My Birthday';
+    }
+
+    function resetForm() {
+      birthdayForm.reset();
+      compressedPhotoBase64 = '';
+      photoPreview.src = '';
+      photoPreview.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+      removePhotoBtn.style.display = 'none';
+      uploadLabel.textContent = 'Choose or Take a Photo';
+      hideError();
+    }
+
+    // Resize & compress photo to JPEG (max 800px) for fast mobile uploads
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the selected photo.'));
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Could not load the selected photo.'));
+          img.onload = () => {
+            const MAX_SIZE = 800;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > MAX_SIZE) {
+                height = Math.round((height * MAX_SIZE) / width);
+                width = MAX_SIZE;
+              }
+            } else {
+              if (height > MAX_SIZE) {
+                width = Math.round((width * MAX_SIZE) / height);
+                height = MAX_SIZE;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            resolve(dataUrl);
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    photoInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      hideError();
+      try {
+        uploadLabel.textContent = 'Preparing photo...';
+        compressedPhotoBase64 = await compressImage(file);
+        photoPreview.src = compressedPhotoBase64;
+        photoPreview.style.display = 'block';
+        photoPlaceholder.style.display = 'none';
+        removePhotoBtn.style.display = 'inline-block';
+        uploadLabel.textContent = 'Change Photo';
+      } catch (err) {
+        compressedPhotoBase64 = '';
+        uploadLabel.textContent = 'Choose or Take a Photo';
+        showError('We could not process that photo. Please try another one.');
+      }
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      photoInput.value = '';
+      compressedPhotoBase64 = '';
+      photoPreview.src = '';
+      photoPreview.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+      removePhotoBtn.style.display = 'none';
+      uploadLabel.textContent = 'Choose or Take a Photo';
+    });
+
+    // Submit to Google Apps Script
+    birthdayForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const name = nameInput.value.trim();
+      if (!name) {
+        showError('Please enter your name before saving.');
+        nameInput.focus();
+        return;
+      }
+
+      const monthName = MONTHS[currentMonthIndex].name;
+      const payload = {
+        name,
+        month: monthName,
+        day: selectedDay,
+        photoBase64: compressedPhotoBase64
+      };
+
+      setLoading(true);
+
+      try {
+        // Using text/plain avoids CORS preflight issues with Google Apps Script
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          markDateSubmitted(monthName, selectedDay);
+          thankYouMsg.textContent = `Thank you, ${name}! Your ${monthName} ${selectedDay} birthday has been saved. We look forward to celebrating you!`;
+          formView.style.display = 'none';
+          thankYouView.style.display = 'block';
+        } else {
+          throw new Error(result.message || 'Server error');
+        }
+      } catch (err) {
+        showError('Something went wrong while saving. Please check your internet connection and tap "Save My Birthday" to try again.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    // Initial Render
+    renderCalendar();
+  </script>
+</body>
+</html>
