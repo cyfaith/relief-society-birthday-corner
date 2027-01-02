@@ -152,7 +152,7 @@
 
     .instruction-banner {
       text-align: center;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--burgundy);
       background: var(--sage-light);
@@ -192,17 +192,33 @@
       transform: scale(0.95);
     }
 
-    .day-btn.submitted {
+    .day-btn.has-entry {
+      background: var(--blush);
+      border-color: #D99BAE;
+    }
+
+    .day-btn.mine {
       background: var(--sage-light);
       border-color: var(--sage);
     }
 
-    .heart-badge {
+    .day-badge {
       position: absolute;
       bottom: 3px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       line-height: 1;
-      color: #C95B7A;
+      font-weight: 800;
+      color: #B54869;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     .footer-note {
@@ -277,6 +293,38 @@
       justify-content: center;
     }
 
+    .existing-list-box {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--blush-dark);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .existing-list-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+    }
+
+    .existing-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .existing-chip {
+      background: var(--blush);
+      color: var(--burgundy);
+      border: 1px solid #E5B9C5;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
     .editing-notice {
       display: none;
       background: var(--sage-light);
@@ -284,7 +332,7 @@
       border: 2px solid var(--sage);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       margin-bottom: 16px;
       line-height: 1.35;
@@ -503,11 +551,16 @@
         <button class="nav-btn" id="nextMonthBtn" aria-label="Next Month">›</button>
       </div>
 
-      <div class="instruction-banner">
-        Tap your birthday number below (tap ❤ dates to view or edit)
+      <div class="instruction-banner" id="statusBanner">
+        Tap any day to see who is listed or add your birthday
       </div>
 
       <div class="days-grid" id="daysGrid" role="grid" aria-label="Days of the month"></div>
+
+      <div class="legend-row">
+        <span>🌸 Someone listed</span>
+        <span>❤ Saved on your phone</span>
+      </div>
     </main>
 
     <p class="footer-note">
@@ -523,6 +576,11 @@
         <div class="modal-header">
           <h2 class="modal-title" id="modalTitle">Month Day</h2>
           <button class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="existing-list-box" id="existingListBox">
+          <p class="existing-list-title">Already listed on this date:</p>
+          <div class="existing-chip-list" id="existingChipList"></div>
         </div>
 
         <div class="editing-notice" id="editingNotice">
@@ -604,14 +662,18 @@
     let compressedPhotoBase64 = '';
     let isEditingExisting = false;
     let previousSavedName = '';
+    let sharedEntriesMap = {}; // key: "Month-Day" -> array of { name, year }
 
     const monthSelect = document.getElementById('monthSelect');
     const prevMonthBtn = document.getElementById('prevMonthBtn');
     const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const statusBanner = document.getElementById('statusBanner');
     const daysGrid = document.getElementById('daysGrid');
 
     const modalBackdrop = document.getElementById('modalBackdrop');
     const modalTitle = document.getElementById('modalTitle');
+    const existingListBox = document.getElementById('existingListBox');
+    const existingChipList = document.getElementById('existingChipList');
     const editingNotice = document.getElementById('editingNotice');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const formView = document.getElementById('formView');
@@ -656,11 +718,41 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
       } catch {
-        // If phone storage is tight, fall back to saving text details without the photo
         entries[`${monthName}-${day}`] = { name: entry.name, year: entry.year, photoBase64: '' };
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
         } catch {}
+      }
+    }
+
+    function addSharedEntryLocally(monthName, day, name, year) {
+      const key = `${monthName}-${day}`;
+      if (!sharedEntriesMap[key]) sharedEntriesMap[key] = [];
+      const alreadyExists = sharedEntriesMap[key].some(
+        item => item.name.toLowerCase() === name.toLowerCase() && String(item.year) === String(year)
+      );
+      if (!alreadyExists) {
+        sharedEntriesMap[key].push({ name, year });
+      }
+    }
+
+    async function fetchSharedBirthdays() {
+      try {
+        const res = await fetch(SCRIPT_URL, { method: 'GET' });
+        const data = await res.json();
+        if (data.status === 'success' && Array.isArray(data.entries)) {
+          const nextMap = {};
+          data.entries.forEach(item => {
+            const key = `${item.month}-${item.day}`;
+            if (!nextMap[key]) nextMap[key] = [];
+            nextMap[key].push({ name: item.name, year: item.year });
+          });
+          sharedEntriesMap = nextMap;
+          statusBanner.textContent = 'Tap any day to see who is listed or add your birthday';
+          renderCalendar();
+        }
+      } catch {
+        // Keep local badges if offline or doGet is not yet deployed
       }
     }
 
@@ -674,23 +766,32 @@
     function renderCalendar() {
       monthSelect.value = currentMonthIndex;
       const month = MONTHS[currentMonthIndex];
-      const entries = getSavedEntries();
+      const localEntries = getSavedEntries();
       daysGrid.innerHTML = '';
 
       for (let d = 1; d <= month.days; d++) {
+        const key = `${month.name}-${d}`;
+        const sharedCount = (sharedEntriesMap[key] || []).length;
+        const isMine = Boolean(localEntries[key]);
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'day-btn';
         btn.textContent = d;
         btn.setAttribute('aria-label', `${month.name} ${d}`);
 
-        if (entries[`${month.name}-${d}`]) {
-          btn.classList.add('submitted');
-          const heart = document.createElement('span');
-          heart.className = 'heart-badge';
-          heart.textContent = '❤';
-          heart.setAttribute('aria-hidden', 'true');
-          btn.appendChild(heart);
+        if (isMine) {
+          btn.classList.add('mine');
+          const badge = document.createElement('span');
+          badge.className = 'day-badge';
+          badge.textContent = sharedCount > 1 ? `❤ ${sharedCount}` : '❤';
+          btn.appendChild(badge);
+        } else if (sharedCount > 0) {
+          btn.classList.add('has-entry');
+          const badge = document.createElement('span');
+          badge.className = 'day-badge';
+          badge.textContent = sharedCount > 1 ? `🌸 ${sharedCount}` : '🌸';
+          btn.appendChild(badge);
         }
 
         btn.addEventListener('click', () => openModal(d));
@@ -728,10 +829,25 @@
     function openModal(day) {
       selectedDay = day;
       const monthName = MONTHS[currentMonthIndex].name;
-      const existing = getSavedEntries()[`${monthName}-${day}`];
+      const key = `${monthName}-${day}`;
+      const existing = getSavedEntries()[key];
+      const sharedList = sharedEntriesMap[key] || [];
 
       resetFormUI();
       modalTitle.textContent = `${monthName} ${day}`;
+
+      if (sharedList.length > 0) {
+        existingChipList.innerHTML = '';
+        sharedList.forEach(person => {
+          const chip = document.createElement('span');
+          chip.className = 'existing-chip';
+          chip.textContent = person.year ? `${person.name} (${person.year})` : person.name;
+          existingChipList.appendChild(chip);
+        });
+        existingListBox.style.display = 'block';
+      } else {
+        existingListBox.style.display = 'none';
+      }
 
       if (existing) {
         isEditingExisting = true;
@@ -920,6 +1036,8 @@
             year,
             photoBase64: compressedPhotoBase64
           });
+          addSharedEntryLocally(monthName, selectedDay, name, year);
+          fetchSharedBirthdays();
           thankYouTitle.textContent = isEditingExisting ? 'Updated!' : 'Thank You!';
           thankYouMsg.textContent = isEditingExisting
             ? `Thank you, ${name}! Your updated ${monthName} ${selectedDay}, ${year} details have been saved.`
@@ -937,6 +1055,7 @@
     });
 
     renderCalendar();
+    fetchSharedBirthdays();
   </script>
 </body>
 </html>
