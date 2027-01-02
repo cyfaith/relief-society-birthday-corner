@@ -50,6 +50,7 @@
       padding: clamp(10px, 1.8vh, 16px) 12px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: clamp(8px, 1.4vh, 12px);
       overflow: hidden;
     }
@@ -96,7 +97,7 @@
     .calendar-card {
       background: var(--white);
       border-radius: var(--radius);
-      padding: clamp(12px, 1.8vh, 16px) 10px;
+      padding: clamp(12px, 2vh, 18px) 12px;
       box-shadow: var(--shadow);
       border: 2px solid var(--blush-dark);
       flex: 1 1 auto;
@@ -104,7 +105,8 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: clamp(8px, 1.2vh, 11px);
+      justify-content: space-between;
+      gap: clamp(8px, 1.2vh, 12px);
       overflow: hidden;
     }
 
@@ -188,25 +190,23 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      grid-auto-rows: minmax(42px, 1fr);
-      gap: clamp(4px, 0.8vw, 7px);
-      flex: 1 1 auto;
-      min-height: 0;
+      grid-auto-rows: auto;
+      align-content: center;
+      gap: clamp(5px, 1vw, 8px);
       min-width: 0;
     }
 
     .day-btn {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 1 / 1;
       min-width: 0;
-      min-height: 0;
       padding: 0;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 2px solid var(--blush-dark);
       background: var(--cream);
       color: var(--burgundy);
       font-family: 'Nunito', sans-serif;
-      font-size: clamp(0.92rem, 2vh, 1.15rem);
+      font-size: clamp(0.95rem, 2.1vh, 1.18rem);
       font-weight: 800;
       display: flex;
       flex-direction: column;
@@ -237,7 +237,7 @@
     .day-badge {
       position: absolute;
       bottom: 2px;
-      font-size: clamp(0.55rem, 1.1vh, 0.68rem);
+      font-size: clamp(0.56rem, 1.1vh, 0.68rem);
       line-height: 1;
       font-weight: 800;
       color: #B54869;
